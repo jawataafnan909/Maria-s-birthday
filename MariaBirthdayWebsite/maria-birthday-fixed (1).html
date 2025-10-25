@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy 23rd Birthday Maria 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--beige-bg:#f7f1e3;--light-bg:#fffaf4;--accent:#a67845;--text:#3b3b3b;}
+    *{box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,var(--beige-bg),var(--light-bg));color:var(--text);margin:0;padding:0;overflow-x:hidden;}
+    header{text-align:center;padding:34px 18px;}
+    header h1{font-size:2.1rem;color:var(--accent);margin:0;animation:float 2.5s ease-in-out infinite;}
+    header p{color:#5c4c3a;margin:10px auto 0;max-width:720px;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .controls{margin-top:14px}.music-btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:28px;cursor:pointer;font-weight:600;border:none;}
+    .music-fallback{display:none;margin-top:10px;color:#5c4c3a;font-size:0.95rem;}
+    .cake-video{text-align:center;margin:28px 0;}.cake-video video{max-width:320px;width:80%;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08);}
+    .timeline{position:relative;max-width:800px;margin:36px auto;padding:0 18px 60px;}.timeline::after{content:'';position:absolute;width:4px;background:#d2b48c;top:0;bottom:0;left:50%;transform:translateX(-50%);}
+    .entry{width:45%;padding:16px 16px;position:relative;}.entry.left{left:0;float:left;clear:both;}.entry.right{left:40%;float:right;clear:both;}
+    .media{border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.08);overflow:hidden;cursor:pointer;transition:transform .18s ease;width:80%;display:block;}
+    .media:hover{transform:scale(1.02);}
+    .card{background:#fffef9;padding:12px 16px;border-radius:12px;margin-top:-18px;box-shadow:0 8px 28px rgba(0,0,0,0.06);}
+    .card h3{margin:6px 0 8px;color:var(--accent);font-size:1.05rem;}.card p{margin:0;color:#5a4a3a;font-size:0.95rem;}
+    .footer{text-align:center;padding:34px 18px;background:#fff7ea;color:#6a5e50;margin-top:12px;}
+    .popup{display:none;position:fixed;inset:0;z-index:12000;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;}.popup:target{display:flex;}
+    .popup .content{max-width:85%;max-height:80%;border-radius:12px;}.popup img,.popup video{width:70%;height:auto;border-radius:12px;display:block;}
+    .close-btn{position:absolute;top:16px;right:20px;color:#fff;text-decoration:none;font-size:28px;}
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:11000;overflow:hidden;}
+    .confetti span{position:absolute;width:10px;height:10px;animation:fall 4s linear infinite;border-radius:2px;}
+    @keyframes fall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="confetti" id="confetti"></div>
+  <header>
+    <h1>🎂 Happy Birthday Maria 🎉</h1>
+    <p>Made with caffeine, chaos & cuddly sarcasm — just how we like it. 😜</p>
+    <div class="controls">
+      <button class="music-btn" id="musicBtn" aria-pressed="false">🔊 Turn Music ON</button>
+      <div class="music-fallback" id="musicFallback">If music didn't start, tap the button above.</div>
+    </div>
+    <audio id="bgMusic" loop playsinline><source src="music.mpeg" type="audio/mpeg"></audio>
+  </header>
+  <section class="cake-video" aria-hidden="false">
+    <video id="cakeVid" autoplay loop muted playsinline><source src="cake.mp4" type="video/mp4"></video>
+    <p style="margin-top:8px;color:#5c4c3a;font-weight:500;">Blow the candle and eat the cake… 🎉</p>
+  </section>
+  <main class="timeline" id="timeline"></main>
+  <div class="footer"><p>💛 Made with love, questionable humor & a dash of confetti — from Maria’s bestie</p></div>
+  <script>
+    const mediaList=[
+      {type:'image',src:'snake.jpeg',caption:"I've prepared a little something for you…"},
+      {type:'image',src:'photo5.jpeg',caption:"নাম: মরিয়ম আজাদ (ছবি তে শান্ত বাস্তবে ঝড়😮‍💨)"},
+      {type:'image',src:'photo10.jpeg',caption:"Bestie mode: Activated 👯‍♀️"},
+      {type:'image',src:'photo13.jpeg',caption:"Brain off, chill on 💀"},
+      {type:'image',src:'photo23.jpeg',caption:"চা খোর আমরা☕..."},
+      {type:'image',src:'photo6.jpeg',caption:"ভেলভেল করিস না, খা ভাই"},
+      {type:'image',src:'photo7.jpeg',caption:"দেশ স্বাধীন ভাই,ইচ্ছামত চা খামু😤"},
+      {type:'image',src:'photo8.jpeg',caption:"Aesthetic attempt #47."},
+      {type:'image',src:'photo9.jpeg',caption:"আমাদের বেস্ট ট্যুর: সেন্ট মার্টিন 🏖️"},
+      {type:'image',src:'photo11.jpeg',caption:"খাবার সময় ও তোর ছবি তোলা লাগে? NN kahika😩"},
+      {type:'image',src:'photo12.jpeg',caption:"Hehehe"},
+      {type:'image',src:'photo24.jpeg',caption:"ভাই দেখ,সব রং তো মুখে মেখে ফেলসি হাত তো খালি😑"},
+      {type:'image',src:'photo14.jpeg',caption:"Caught in 4k chewing"},
+      {type:'image',src:'photo16.jpeg',caption:"Dine or duel?"},
+      {type:'image',src:'photo17.jpeg',caption:"থিসিস জুটি (সাত-সতেরো)"},
+      {type:'image',src:'photo18.jpeg',caption:"✌️"},
+      {type:'image',src:'photo19.jpeg',caption:"ঐযে ফোন চালায় শুধু"},
+      {type:'image',src:'photo4.jpeg',caption:".............."},
+      {type:'image',src:'photo20.jpeg',caption:"টাঙ্গুয়ার হাওর: 1, stress: 0 💆‍♀️☕”"},
+      {type:'image',src:'photo21.jpeg',caption:"বেইলি রোড ফ্রিকোয়েন্সি: High”"},
+      {type:'image',src:'photo22.jpeg',caption:"selfie attempt #404"},
+      {type:'image',src:'photo15.jpeg',caption:"Bye...phone disilam dhoros nai..see u next year"},
+      {type:'video',src:'video1.mp4',caption:"Video proof that our plans go delightfully wrong.",autoplayInTimeline:true},
+      {type:'video',src:'chicken.mp4',title:'Happy Birthday,bestie!',caption: "Be a happy chicken 🎂",isFinal:true}
+    ];
+    const timeline=document.getElementById('timeline');
+    mediaList.forEach((item,idx)=>{
+      const div=document.createElement('div');div.className='entry '+((idx%2===0)?'left':'right');const popupId='media-popup-'+idx;
+      if(item.type==='image'){const a=document.createElement('a');a.href='#'+popupId;const img=document.createElement('img');img.src=item.src;img.alt=item.title||('Photo '+(idx+1));img.className='media';a.appendChild(img);div.appendChild(a);}
+      else{const a=document.createElement('a');a.href='#'+popupId;const vid=document.createElement('video');vid.src=item.src;vid.className='media';vid.setAttribute('playsinline','');if(item.autoplayInTimeline||!item.isFinal){vid.setAttribute('autoplay','');vid.setAttribute('loop','');vid.muted=true;}a.appendChild(vid);div.appendChild(a);}
+      const card=document.createElement('div');card.className='card';const h3=document.createElement('h3');h3.textContent=item.title||'';const p=document.createElement('p');p.textContent=item.caption||'';card.appendChild(h3);card.appendChild(p);div.appendChild(card);timeline.appendChild(div);
+      const popup=document.createElement('div');popup.className='popup';popup.id=popupId;const close=document.createElement('a');close.href='#';close.className='close-btn';close.innerHTML='&times;';popup.appendChild(close);const content=document.createElement('div');content.className='content';if(item.type==='image'){const im=document.createElement('img');im.src=item.src;content.appendChild(im);}else{const v=document.createElement('video');v.src=item.src;v.controls=true;v.autoplay=true;content.appendChild(v);}popup.appendChild(content);document.body.appendChild(popup);
+    });
+    const confettiContainer=document.getElementById('confetti');for(let i=0;i<60;i++){const s=document.createElement('span');s.style.left=(Math.random()*100)+'vw';s.style.top=-(Math.random()*20)+'vh';s.style.width=(6+Math.random()*10)+'px';s.style.height=s.style.width;s.style.background=`hsl(${Math.random()*360},60%,70%)`;s.style.animationDuration=(3+Math.random()*3)+'s';confettiContainer.appendChild(s);}
+    const bg=document.getElementById('bgMusic');const musicBtn=document.getElementById('musicBtn');const fallback=document.getElementById('musicFallback');let musicPlaying=false;function updateBtn(){musicBtn.textContent=musicPlaying?'⏸ Pause Music':'🔊 Turn Music ON';}
+    window.addEventListener('load',()=>{if(bg){bg.volume=0.9;bg.play().then(()=>{musicPlaying=true;updateBtn();}).catch(()=>{fallback.style.display='block';});}});
+    musicBtn.addEventListener('click',()=>{if(!bg)return;if(musicPlaying){bg.pause();musicPlaying=false;}else{bg.play();musicPlaying=true;}updateBtn();fallback.style.display='none';});
+  </script>
+</body>
+</html>
